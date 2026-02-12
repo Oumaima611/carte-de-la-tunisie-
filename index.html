@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carte Interactive de Tunisie - Gouvernorats</title>
+        <!-- Importation de la police Google Fonts (Poppins) -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+        <!-- Importation des icônes Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+          <!-- Bouton pour changer le thème (dark / light mode) -->
+    <div class="theme-toggle" id="themeToggle">
+        <i class="fas fa-moon"></i>
+    </div>
+
+        <!-- Conteneur principal -->
+    <div class="container">
+        <header>
+               <!-- Titre principal -->
+            <h1>🇹🇳 Carte Interactive de Tunisie</h1>
+            <p>Découvrez les 24 gouvernorats de la Tunisie</p>
+            
+               <!-- Barre de recherche -->
+            <div class="search-container">
+                <i class="fas fa-search search-icon"></i>
+                <!-- Champ de recherche -->
+                <input type="text" id="searchInput" placeholder="Rechercher un gouvernorat..." autocomplete="off">
+                <!-- Résultats dynamiques de recherche -->
+                <div id="searchResults" class="search-results"></div>
+            </div>
+        </header>
+
+        <!-- ===== STATISTIQUES GENERALES ===== -->
+        <div class="stats-overview">
+
+              <!-- Nombre de gouvernorats -->          
+            <div class="stat-card">
+                <i class="fas fa-map-marked-alt"></i>
+                <h3>24</h3>
+                <p>Gouvernorats</p>
+            </div>
+
+            <!-- Population -->
+            <div class="stat-card">
+                <i class="fas fa-users"></i>
+                <h3>~12M</h3>
+                <p>Population</p>
+            </div>
+
+            <!-- Superficie -->
+            <div class="stat-card">
+                <i class="fas fa-expand"></i>
+                <h3>163 610</h3>
+                <p>km² superficie</p>
+            </div>
+
+            <!-- Nombre de favoris (mis à jour dynamiquement en JS) -->
+            <div class="stat-card">
+                <i class="fas fa-star"></i>
+                <h3 id="favoritesCount">0</h3>
+                <p>Favoris</p>
+            </div>
+        </div>
+
+        <!-- ===== CARTE ===== -->
+        <div class="map-container">
+
+            <!-- Boutons de contrôle de zoom -->
+            <div class="map-controls">
+                <button class="control-btn" id="zoomIn"><i class="fas fa-plus"></i></button>
+                <button class="control-btn" id="zoomOut"><i class="fas fa-minus"></i></button>
+                <button class="control-btn" id="resetZoom"><i class="fas fa-compress"></i></button>
+            </div>
+
+            <!-- Conteneur de l’image de la carte -->
+            <div class="map-wrapper" id="mapWrapper">
+                <img src="images/tunisie74.jpg" 
+                     alt="Carte de Tunisie" 
+                     class="map-image"
+                     usemap="#tunisia-map"
+                     id="mapImage">
+                
+                     <!-- Définition de la carte interactive -->
+                <map name="tunisia-map">
+                    <!-- Bizerte -->
+                   <area shape="poly" coords="395,19,375,19,362,29,348,32,333,35,317,38,306,47,308,59,319,65,321,75,327,83,335,87,339,95,338,110,351,104,362,92,380,85,389,76,409,81,414,69,420,60,423,54,390,50,385,37,393,31,395,27,394,28,416,53,388,23,435,54,389,49,426,38,421,35,400,46,428,36,426,33,426,34,423,32,397,38,438,42,398,55,429,38,401,51,399,58,404,65,395,51,400,46"
+                          alt="Bizerte" data-gov="bizerte" class="map-area">
+                    
+                    <!-- Ariana -->
+                    <area shape="poly" coords="430,51,423,54,419,59,415,66,410,77,410,85,411,90,420,91,439,86,444,79,432,68" 
+                          alt="Ariana" data-gov="ariana" class="map-area">
+                    
+                    <!-- Tunis -->
+                    <area shape="poly" coords="443,79,440,87,433,88,425,88,422,93,418,99,410,99,413,106,417,111,424,113,435,105,448,88" 
+                          alt="Tunis" data-gov="tunis" class="map-area">
+                    
+                    <!-- Ben Arous -->
+                    <area shape="poly" coords="415,121,418,127,424,127,428,137,438,140,440,149,446,144,452,130,453,115,444,102,438,102" 
+                          alt="Ben Arous" data-gov="ben_arous" class="map-area">
+                    
+                    <!-- Manouba -->
+                    <area shape="poly" coords="358,91,374,88,383,86,390,75,401,78,409,82,410,91,421,93,415,99,413,106,418,112,415,121,406,121,401,129,393,130,384,111,369,106" 
+                          alt="Manouba" data-gov="manouba" class="map-area">
+                    
+                    <!-- Nabeul -->
+                    <area shape="poly" coords="457,108,453,120,452,132,448,140,450,155,460,159,468,157,476,153,473,159,458,109,469,105,477,89,483,87,497,81,507,76,514,67,522,60,529,57,531,69,535,79,537,88,528,96,515,116,500,148,473,157" 
+                          alt="Nabeul" data-gov="nabeul" class="map-area">
+                    
+                    <!-- Zaghouan -->
+                    <area shape="poly" coords="410,119,399,130,387,136,380,151,379,163,366,176,377,182,383,193,398,204,414,210,419,200,427,193,438,187,452,176,451,159,447,144,439,147,436,142,425,129" 
+                          alt="Zaghouan" data-gov="zaghouan" class="map-area">
+                    
+                    <!-- Béja -->
+                    <area shape="poly" coords="306,46,297,51,284,67,287,79,294,87,289,96,289,103,297,104,298,117,303,124,302,137,300,146,305,153,308,159,316,157,330,164,342,145,366,153,378,148,393,130,381,110,358,94,339,110,339,92,327,84,319,71,316,64,306,61" 
+                          alt="Béja" data-gov="beja" class="map-area">
+                    
+                    <!-- Jendouba -->
+                    <area shape="poly" coords="283,68,273,74,264,72,255,77,254,87,259,93,247,100,234,101,236,108,234,120,222,128,199,138,202,147,228,150,226,161,242,163,257,155,276,154,300,148,302,129,300,108,290,102,292,87" 
+                          alt="Jendouba" data-gov="jendouba" class="map-area">
+                    
+                    <!-- Kef -->
+                    <area shape="poly" coords="287,151,258,156,252,154,237,162,226,165,215,190,216,205,211,248,222,267,238,257,249,262,259,242,299,256,298,231,312,217,312,199,301,192,300,178,290,168,291,158" 
+                          alt="Kef" data-gov="kef" class="map-area">
+                    
+                    <!-- Siliana -->
+                    <area shape="poly" coords="288,146,293,161,308,158,315,158,326,162,290,155,291,166,295,175,300,190,312,197,313,213,306,225,301,233,299,247,299,255,292,257,302,265,312,266,321,274,331,281,340,283,346,281,337,264,326,252,335,251,347,252,354,246,352,223,364,214,382,198,379,183,367,177,375,168,381,158,380,147,368,154,342,144,335,157,315,160,301,148" 
+                          alt="Siliana" data-gov="siliana" class="map-area">
+                    
+                    <!-- Kasserine -->
+                    <area shape="poly" coords="223,264,236,259,248,262,253,247,263,243,275,249,296,255,301,266,314,266,319,273,331,284,322,296,314,309,323,319,323,331,330,338,328,347,313,350,301,360,301,372,244,403,213,384,212,365,230,317,216,311,221,282" 
+                          alt="Kasserine" data-gov="kasserine" class="map-area">
+                    
+                    <!-- Kairouan -->
+                    <area shape="poly" coords="383,198,398,205,412,210,416,203,430,193,441,213,428,232,432,243,442,268,433,275,438,284,428,299,429,316,434,329,413,347,404,322,385,329,365,314,356,308,348,299,353,289,327,253,347,254,354,250,351,224" 
+                          alt="Kairouan" data-gov="kairouan" class="map-area">
+                    
+                    <!-- Sousse -->
+                    <area shape="poly" coords="453,156,462,159,472,157,465,174,463,202,488,236,483,247,483,259,469,271,469,281,477,281,482,286,471,296,463,289,451,279,444,268,428,235,440,212,427,194,450,178,436,187" 
+                          alt="Sousse" data-gov="sousse" class="map-area">
+                    
+                    <!-- Monastir -->
+                    <area shape="poly" coords="486,239,494,244,502,243,505,252,529,265,527,269,529,274,517,276,500,292,491,284,480,286,473,281,470,284,468,274,473,264,481,260" 
+                          alt="Monastir" data-gov="monastir" class="map-area">
+                    
+                    <!-- Mahdia -->
+                    <area shape="poly" coords="443,269,435,273,436,283,433,291,428,298,429,309,432,320,434,332,451,333,456,340,475,326,479,317,490,321,499,312,505,332,514,326,518,336,528,339,531,327,540,318,527,302,531,273,518,276,498,290,490,283,479,285,472,298,459,284,446,280" 
+                          alt="Mahdia" data-gov="mahdia" class="map-area">
+                    
+                    <!-- Sidi Bouzid -->
+                    <area shape="poly" coords="349,285,335,284,320,296,314,310,325,321,324,332,331,339,328,346,312,350,299,360,303,367,298,373,287,377,291,386,303,396,310,391,324,393,325,407,333,412,333,418,349,425,357,441,358,452,379,451,377,442,395,437,400,427,408,425,417,417,402,410,395,402,416,349,405,325,377,326,369,314,359,312,355,303,347,298,352,295" 
+                          alt="Sidi Bouzid" data-gov="sidi_bouzid" class="map-area">
+                    
+                    <!-- Sfax -->
+                    <area shape="poly" coords="500,315,504,329,514,327,516,336,529,341,516,355,515,367,509,378,499,386,490,401,479,407,479,415,462,419,450,432,443,432,432,440,419,451,413,464,403,461,396,464,390,457,383,459,378,451,378,443,394,438,400,428,408,428,412,416,395,404,401,385,413,356,426,330,448,333,456,338,476,328,476,317,487,321" 
+                        alt="Sfax" data-gov="sfax" class="map-area">
+
+                    <area shape="poly" coords="520,399,529,403,537,396,545,384,551,385,554,375,559,389"
+                          alt="Sfax" data-gov="sfax" class="map-area">
+                    
+                    <!-- Gabès -->
+                    <area shape="poly" coords="411,465,403,461,396,464,390,457,382,459,377,450,367,451,358,452,353,458,332,459,324,465,335,474,325,483,325,510,336,528,345,533,349,541,363,545,352,560,366,567,375,588,414,585,378,581,414,584,431,569,440,568,452,553,462,537,428,513,415,491" 
+                          alt="Gabès" data-gov="gabes" class="map-area">
+                    
+                    <!-- Médenine -->
+                    <area shape="poly" coords="464,538,494,529,496,504,517,506,532,515,524,523,511,533,505,525,492,538,493,546,488,554,497,561,508,557,519,553,514,543,525,539,537,550,535,566,545,581,538,584,542,594,545,600,551,597,575,601,586,605,584,631,578,657,582,676,593,689,577,714,540,725,562,708,547,710,536,670,532,627,522,615,474,611,476,596,461,598,413,619,398,618,400,597,381,595,376,588,404,585,421,580,423,574,438,567,453,554,455,542" 
+                          alt="Médenine" data-gov="medenine" class="map-area">
+                    
+                    <!-- Tataouine -->
+                    <area shape="poly" coords="399,620,441,608,462,597,478,598,472,612,525,615,540,651,534,669,548,709,560,710,552,717,545,721,541,727,529,733,510,746,499,762,481,769,483,780,478,787,469,801,453,797,443,806,428,830,428,845,443,885,445,916,425,947,399,983,361,995,349,941,311,781,310,755,223,693,356,663,382,653,404,676,395,658,406,646,401,634,410,627" 
+                          alt="Tataouine" data-gov="tataouine" class="map-area">
+                    
+                    <!-- Gafsa -->
+                    <area shape="poly" coords="287,378,246,401,215,388,209,394,211,401,205,408,194,417,188,442,200,462,219,467,222,481,256,480,280,476,336,459,354,459,360,441,347,425,333,413,324,407,324,394,296,392" 
+                          alt="Gafsa" data-gov="gafsa" class="map-area">
+                    
+                    <!-- Tozeur -->
+                    <area shape="poly" coords="192,419,164,434,159,459,142,463,137,476,129,481,131,487,127,504,130,511,129,518,135,531,137,544,154,569,185,551,203,531,221,520,232,510,250,494,254,480,231,481,222,481,218,466,201,464,188,443,194,433" 
+                          alt="Tozeur" data-gov="tozeur" class="map-area">
+                    
+                    <!-- Kébili -->
+                    <area shape="poly" coords="333,473,323,462,282,472,257,479,237,507,216,522,201,532,165,565,153,567,152,592,160,602,169,601,188,612,195,613,218,654,222,692,345,667,377,653,407,676,397,659,404,647,401,634,408,629,402,615,398,599,381,596,367,571,354,558,363,547,336,527,324,501,326,482" 
+                          alt="Kébili" data-gov="kebili" class="map-area">
+                </map>
+            </div>
+
+            <!-- ===== LEGENDE ===== -->
+            <div class="legend">
+                <h3>🗺️ Gouvernorats de Tunisie</h3>
+                <p>Cliquez sur un gouvernorat pour découvrir son histoire, ses monuments et plus encore</p>
+                
+                <!-- Catégorisation par région -->
+                <div class="legend-regions">
+                    <span class="region-tag nord">Nord</span>
+                    <span class="region-tag centre">Centre</span>
+                    <span class="region-tag sud">Sud</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== MODAL (fenêtre popup d'information) ===== -->
+        <div id="info-modal" class="modal">
+            <div class="modal-content">
+
+                  <!-- Bouton pour fermer le modal -->
+                <span class="close">&times;</span>
+                
+                <!-- Contenu dynamique injecté par JavaScript -->
+                <div id="modal-body"></div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
